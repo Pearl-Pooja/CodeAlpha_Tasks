@@ -1,0 +1,61 @@
+//CGPA Calculator
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() 
+{
+    int n;
+    float grade, credits;
+    float currentCredits = 0, currentGradePoints = 0;
+
+    cout << "Enter number of courses in current semester: ";
+    cin >> n;
+    if(n<=0){
+        cout<<"Enter a valid number!";
+        return 0;
+    }
+
+    // Calculation for current semester gpa
+    for (int i = 1; i <= n; i++) {
+        cout << "\nCourse " << i << endl;
+        cout << "Enter grade points: ";
+        cin >> grade;
+        cout << "Enter credit hours: ";
+        cin >> credits;
+
+        currentCredits += credits;
+        currentGradePoints += grade * credits;
+    }
+
+    float GPA = currentGradePoints / currentCredits;
+
+    // Past semesters input
+    float pastCGPA, pastCredits;
+
+    cout << "\nEnter CGPA of previous semesters (if no enter '0') : ";
+    cin >> pastCGPA;
+    if(pastCGPA == 0){
+        cout<<"\nResult:";
+        cout<<"\nCurrent semester CGPA: "<< fixed << setprecision(2) << GPA;
+        
+        return 0;
+    }
+    
+    else{
+
+    cout << "Enter total credits completed in previous semesters: ";
+    cin >> pastCredits;
+
+    float pastGradePoints = pastCGPA * pastCredits;
+
+    // Overall CGPA calculation
+    float overallCGPA = (pastGradePoints + currentGradePoints) /
+                        (pastCredits + currentCredits);
+    cout<<"\nResult:";
+    cout << "\nCurrent Semester GPA: " << fixed << setprecision(2) << GPA;
+    cout << "\nOverall CGPA: " << fixed << setprecision(2) << overallCGPA;
+
+    return 0;
+    }
+}
